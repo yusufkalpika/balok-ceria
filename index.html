@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Balok Ceria — Susun Balok 3D</title>
+<meta name="description" content="Susun balok warna-warni di papan 3D: tumpuk, putar, hapus, dan bangun sesukamu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2374c0fc'/%3E%3Crect x='12' y='30' width='40' height='22' rx='4' fill='%23ff6b6b'/%3E%3Crect x='20' y='14' width='24' height='18' rx='4' fill='%23ffd43b'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23ffd43b'/%3E%3Ccircle cx='38' cy='12' r='4' fill='%23ffd43b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip,#btnHome'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🧱 Menyiapkan balok…</div>
+
+<div id="topbar">
+  <a id="btnHome" class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnPanel" class="chip" title="Menu (G)" aria-label="Menu">🎛️</button>
+  <button id="btnUndo" class="chip" title="Batalkan (Z)" aria-label="Batalkan"><span class="e">↩️</span></button>
+  <button id="btnCam" class="chip" title="Kamera awal (C)" aria-label="Kamera awal"><span class="e">🎥</span></button>
+  <button id="btnMute" class="chip" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
+</div>
+<div id="counter" title="Jumlah balok">🧱 <b id="count">0</b></div>
+
+<aside id="side">
+  <header class="phead">
+    <h1><span class="logo">🧱</span> Balok Ceria</h1>
+    <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section>
+      <h2><i>🏗️</i> Contoh bangunan</h2>
+      <div class="tpls">
+        <button data-tpl="rumah"><span class="e">🏠</span><span class="t">Rumah</span></button>
+        <button data-tpl="menara"><span class="e">🌈</span><span class="t">Menara Pelangi</span></button>
+        <button data-tpl="kereta"><span class="e">🚂</span><span class="t">Kereta</span></button>
+      </div>
+      <p class="note">Bangunan ditambahkan ke papan. Tidak suka? Tekan ↩️.</p>
+    </section>
+    <section>
+      <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
+      <button id="btnMusic" class="wide" disabled>🎵 Putar musik</button>
+      <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
+      <div id="musicBox"><div id="ytplayer"></div></div>
+      <p id="musicNote">Lagu yang sama dengan Bianglala 3D dan Jelajah Roda, diputar dari YouTube.</p>
+    </section>
+    <section>
+      <h2><i>🗣️</i> Suara warna</h2>
+      <label class="tog"><input type="checkbox" id="optSpeak" checked> Sebutkan nama warna saat dipilih</label>
+    </section>
+    <section>
+      <h2><i>🧰</i> Lainnya</h2>
+      <button id="btnPhoto" class="wide">📸 Simpan foto bangunan</button>
+      <button id="btnClear" class="wide danger">🗑️ Kosongkan papan</button>
+    </section>
+    <section class="help">
+      <h2><i>❓</i> Cara main</h2>
+      <ul>
+        <li><b>Ketuk</b> papan atau balok untuk menaruh balok.</li>
+        <li><b>Geser</b> satu jari untuk memutar pandangan, <b>cubit</b> untuk zoom, dua jari untuk menggeser.</li>
+        <li>🧽 lalu ketuk balok untuk menghapus.</li>
+        <li>Keyboard: 1–7 bentuk, ←/→ warna, R putar, E hapus, Z batal, C kamera, G menu. Shift+klik juga menghapus.</li>
+      </ul>
+      <p class="note">Bangunanmu tersimpan otomatis di perangkat ini.</p>
+    </section>
+  </div>
+</aside>
+
+<div id="tray">
+  <div class="row tools">
+    <button id="btnBuild" class="tool on" title="Susun" aria-label="Susun"><span class="e">🧱</span></button>
+    <button id="btnErase" class="tool" title="Hapus (E)" aria-label="Hapus"><span class="e">🧽</span></button>
+    <button id="btnRot" class="tool" title="Putar balok (R)" aria-label="Putar balok"><span class="e">🔄</span></button>
+    <span class="sep"></span>
+    <div id="shapes"></div>
+  </div>
+  <div class="row" id="colors"></div>
+</div>
+<div id="toast"></div>
+
+<script src="app.js?v=1"></script>
+<script src="music.js?v=1"></script>
+</body>
+</html>
