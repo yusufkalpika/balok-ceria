@@ -7,7 +7,7 @@
 <meta name="description" content="Susun balok warna-warni di papan 3D: tumpuk, putar, hapus, dan bangun sesukamu.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2374c0fc'/%3E%3Crect x='12' y='30' width='40' height='22' rx='4' fill='%23ff6b6b'/%3E%3Crect x='20' y='14' width='24' height='18' rx='4' fill='%23ffd43b'/%3E%3Ccircle cx='26' cy='12' r='4' fill='%23ffd43b'/%3E%3Ccircle cx='38' cy='12' r='4' fill='%23ffd43b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip,#btnHome'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
@@ -29,6 +29,13 @@
     <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
   </header>
   <div class="panes">
+    <section id="pickSec">
+      <h2><i>🧱</i> Pilih balok</h2>
+      <div id="shapes" class="shapes"></div>
+      <h3>🎨 Warna</h3>
+      <div id="colors" class="cols"></div>
+      <button id="btnDone" class="wide go">✅ Ayo susun!</button>
+    </section>
     <section>
       <h2><i>📐</i> Ukuran papan alas</h2>
       <div id="sizes" class="sizes"></div>
@@ -61,7 +68,7 @@
         <li><b>Ketuk</b> papan atau balok untuk menaruh balok.</li>
         <li><b>Geser</b> satu jari untuk memutar pandangan, <b>cubit</b> untuk zoom, dua jari untuk menggeser.</li>
         <li>🧽 lalu ketuk balok untuk menghapus.</li>
-        <li>Deretan bentuk bisa digeser ke samping untuk melihat semua 18 bentuk.</li>
+        <li>Ketuk tombol balok di bawah untuk memilih bentuk dan warna.</li>
         <li>Keyboard: 1–0 atau [ ] bentuk, ←/→ warna, R putar, E hapus, Z batal, C kamera, G menu, M suara. Shift+klik juga menghapus.</li>
       </ul>
       <p class="note">Bangunanmu tersimpan otomatis di perangkat ini.</p>
@@ -75,13 +82,12 @@
     <button id="btnErase" class="tool" title="Hapus (E)" aria-label="Hapus"><span class="e">🧽</span></button>
     <button id="btnRot" class="tool" title="Putar balok (R)" aria-label="Putar balok"><span class="e">🔄</span></button>
     <span class="sep"></span>
-    <div id="shapes"></div>
+    <button id="btnPick" class="tool pick" title="Pilih balok dan warna" aria-label="Pilih balok dan warna"></button>
   </div>
-  <div class="row" id="colors"></div>
 </div>
 <div id="toast"></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="music.js?v=1"></script>
 </body>
 </html>
