@@ -111,3 +111,12 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
   body.panel #topbar{left:354px}
   #topbar{transition:left .25s ease}
 }
+
+/* ===== Tampilan HP (15 Des): panel, peta & tombol diperkecil ===== */
+@media (orientation:landscape) and (max-height:500px){
+  body>:where(*:not(canvas):not(#c):not(#loading):not(#touchUI):not(script):not(style)){zoom:.62}
+}
+@media (orientation:portrait) and (max-width:520px){
+  body>:where(*:not(canvas):not(#c):not(#loading):not(#touchUI):not(script):not(style)){zoom:.8}
+  body>#topbar{zoom:.72}
+}
