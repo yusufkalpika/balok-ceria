@@ -15,7 +15,7 @@
 <div id="loading">🧱 Menyiapkan balok…</div>
 
 <div id="topbar">
-  <a id="btnHome" class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <a id="btnHome" class="chip" href="/" title="Kembali ke daftar game">🏠</a>
   <button id="btnPanel" class="chip menu" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
   <button id="btnUndo" class="chip" title="Batalkan (Z)" aria-label="Batalkan"><span class="e">↩️</span></button>
   <button id="btnCam" class="chip" title="Kamera awal (C)" aria-label="Kamera awal"><span class="e">🎥</span></button>
@@ -87,7 +87,8 @@
 </div>
 <div id="toast"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
