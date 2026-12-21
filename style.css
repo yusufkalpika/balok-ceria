@@ -120,3 +120,6 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
   body>:where(*:not(canvas):not(#c):not(#loading):not(#touchUI):not(script):not(style)){zoom:.8}
   body>#topbar{zoom:.72}
 }
+
+/* ekonomi koin */
+.ttLock{opacity:.6;position:relative}.ttLock::after{content:'🔒';position:absolute;top:2px;right:4px;font-size:12px}#btnKoin b{font-size:15px}
