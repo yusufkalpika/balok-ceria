@@ -1813,7 +1813,8 @@ gl_Position = projectionMatrix * mvPosition;`,im=`#ifdef DITHERING
 			vec2 uv = shadowCoord.xy;
 			vec2 f = fract( uv * shadowMapSize + 0.5 );
 			uv -= f * texelSize;
-			shadow = (
+			${self.__rmc?`shadow = mix( mix( texture2DCompare( shadowMap, uv, shadowCoord.z ), texture2DCompare( shadowMap, uv + vec2( dx, 0.0 ), shadowCoord.z ), f.x ),
+					mix( texture2DCompare( shadowMap, uv + vec2( 0.0, dy ), shadowCoord.z ), texture2DCompare( shadowMap, uv + texelSize, shadowCoord.z ), f.x ), f.y );`:`shadow = (
 				texture2DCompare( shadowMap, uv, shadowCoord.z ) +
 				texture2DCompare( shadowMap, uv + vec2( dx, 0.0 ), shadowCoord.z ) +
 				texture2DCompare( shadowMap, uv + vec2( 0.0, dy ), shadowCoord.z ) +
@@ -1837,7 +1838,7 @@ gl_Position = projectionMatrix * mvPosition;`,im=`#ifdef DITHERING
 						  texture2DCompare( shadowMap, uv + vec2( 2.0 * dx, 2.0 * dy ), shadowCoord.z ),
 						  f.x ),
 					 f.y )
-			) * ( 1.0 / 9.0 );
+			) * ( 1.0 / 9.0 );`}
 		#elif defined( SHADOWMAP_TYPE_VSM )
 			shadow = VSMShadow( shadowMap, shadowCoord.xy, shadowCoord.z );
 		#else
